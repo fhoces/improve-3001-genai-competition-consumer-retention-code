@@ -5,8 +5,8 @@
 | Study | Competition in Generative AI: Evidence from Consumer Demand |
 | Authors | Mark Egan, Dominic Russel, Claire Shi and Vincent Yao, 2026 |
 | Version used | Harvard Business School Working Paper 27-037, 16 October 2026 (https://www.hbs.edu/faculty/Pages/item.aspx?num=69649), the same paper as NBER Working Paper 35953 (https://doi.org/10.3386/w35953). The NBER PDF could not be opened, by script or in a browser, so the two editions were not compared. |
-| Census score before | 3 of 7: method described in detail (card transactions of 174 million consumers, subscriptions found by merchant names, retention as the share still paying after a number of months); no code or data published |
-| Census score after | 4 of 7: code of ours from the paper, from card transactions to the retention curves of Figure 5a; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail (card transactions of 174 million consumers, subscriptions found by merchant names, retention as the share still paying after a number of months); no code or data published |
+| Census score after | 3 of 6: code of ours from the paper, from card transactions to the retention curves of Figure 5a; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 5.66 dollars at API list prices: 2.95 for the searches, the code and its checks and 2.71 for the second check and this repository |
