@@ -1,0 +1,6 @@
+file	public address	date	sha256	note
+paper, Harvard Business School Working Paper 27-037 (16 October 2026)	https://doi.org/10.3386/w35953 (NBER page of the same paper); the HBS edition was saved by the census project	2026-12-23	770f3abfb08707a5cfd01bb74c4c481d329043fb915a92bd9e13d8be034341bd	the version read; not fetched again in this build
+NBER page of Working Paper 35953 (saved copy)	https://www.nber.org/papers/w35953	2026-12-04	ff936da0918b10fccff8482851e637e9586b051843bfbd33468349bad03f3fc6	saved copy; the NBER PDF refused the script and the project lead's browser
+card transactions (Fiserv panel, January 2021 to April 2026)	none: private	2026-12-29		not obtained; made-up stand-ins only (test/make_madeup.py)
+merchant_patterns.tsv (provider and product name strings)	none: not printed (Appendix A.1 gives examples only)	2026-12-29		required input; the file used in the tests is ours, for made-up names
+google_min_amount (minimum Google amount)	none: not printed (Appendix A.1)	2026-12-29		named switch with no default; 18.00 in the tests only

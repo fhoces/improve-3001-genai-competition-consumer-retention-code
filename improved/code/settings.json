@@ -1,0 +1,16 @@
+{
+  "_about": "Every open choice of the retention chain, with its place in the paper (HBS Working Paper 27-037, 16 October 2026). See log/frozen.txt.",
+  "min_txn_per_month": {"value": 20, "where": "Section 2, p.8: individual-months with at least 20 transactions"},
+  "max_amount": {"value": 50.0, "where": "footnote 4, p.11, and note of Figure 5: only transactions below $50"},
+  "refund_rule": {"value": "ignore", "options": ["ignore", "net"], "where": "not stated; a refund (amount <= 0) is never a payment; 'net' needs the month's net flagged amount above zero"},
+  "inactive_month": {"value": "not_paying", "options": ["not_paying", "drop"], "where": "not stated; a month with fewer than 20 transactions is outside the sample (Section 2)"},
+  "retention_rule": {"value": "point", "options": ["point", "continuous"], "where": "note of Figure 5: pool all cohorts observed for at least M months to calculate retention at month M"},
+  "last_month": {"value": "2026-04", "where": "Section 2, p.8: sample ends April 2026"},
+  "max_month": {"value": 13, "where": "Figure 5a runs to about one year after first use; 0 to 13 as in the authors' chart"},
+  "ai_providers": {"value": ["OpenAI", "Anthropic", "Google", "xAI"], "where": "Section 2, p.8: the four large providers"},
+  "google_provider": {"value": "Google", "where": "Appendix A.1: Google needs a minimum amount and an adjacent month"},
+  "google_min_amount": {"value": null, "where": "Appendix A.1: a minimum amount consistent with the AI tiers' prices; NOT PRINTED, must be set"},
+  "google_adjacent": {"value": "month", "options": ["month", "consumer", "off"], "where": "Appendix A.1: flagged consumers also appear in at least one adjacent month"},
+  "google_anchor": {"value": "second_month", "options": ["second_month", "first_month"], "where": "note of Figure 5: for Google the curve begins at the second observed month of use"},
+  "chunk_rows": {"value": 1000000, "where": "reading in pieces; no effect on results"}
+}

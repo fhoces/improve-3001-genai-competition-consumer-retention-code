@@ -1,0 +1,16 @@
+caught  T1 a refund counted as a payment: failed checks, hand cases 2, made-up panel 23
+caught  T2 a gap of one month read as churn (continuous spell): failed checks, hand cases 3, made-up panel 48
+caught  T3 cohorts by calendar year of the first payment: failed checks, hand cases 16, made-up panel 42
+caught  T4 the share over all consumers instead of the cohort's payers: failed checks, hand cases 38, made-up panel 56
+caught  T5 the $50 filter left out: failed checks, hand cases 2, made-up panel 28
+caught  T6 the 20-transaction rule left out: failed checks, hand cases 5, made-up panel 56
+caught  T7 the Google adjacent-month rule left out: failed checks, hand cases 1, made-up panel 14
+caught  T8 the exclude patterns ignored: failed checks, hand cases 11, made-up panel 42
+caught  T9 an average of cohort rates instead of pooled counts: failed checks, hand cases 6, made-up panel 51
+caught  T10 cohorts not yet observed M months kept: failed checks, hand cases 13, made-up panel 52
+caught  T11 cohort key without the provider (first payment to any provider): failed checks, hand cases 6, made-up panel 42
+caught  T12 sample count by card instead of by consumer: failed checks, hand cases 6, made-up panel 56
+caught  T13 a name of two providers given to the first one: failed checks, hand cases 6, made-up panel 14
+caught  T14 Google curve from the calendar month after the first paying month: failed checks, hand cases 3, made-up panel 14
+caught  T15 merchant names not normalized: failed checks, hand cases 3, made-up panel 14
+EVERY PLANTED ERROR CAUGHT

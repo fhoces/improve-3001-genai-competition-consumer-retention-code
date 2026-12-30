@@ -1,0 +1,16 @@
+choice	default	other options	place in the paper	why the default
+sample of consumer-months	at least 20 transactions in the calendar month, all cards, every row counted (refunds included)	count purchases only	Section 2 (p.8)	the paper counts transactions and does not separate credits
+merchant matching	normalized name contains an include string of one provider and no exclude string of it; names of two providers set aside	none	Appendix A.1	stands for the authors' manual validation, which is not described further
+list of merchant strings	required input file, no default	none	Appendix A.1 (examples "OpenAI", "ChatGPT" only)	not printed
+payment	flagged transaction with 0 < amount < 50	none	footnote 4 (p.11); note of Figure 5	below $50 filters out quarterly and annual plans; a credit is not a purchase
+refunds	ignore: a refund never makes a month paying and never removes a payment	net: a month pays only when its net flagged amount is above zero	not stated	the paper counts purchases
+Google minimum amount	no default: the run stops until it is set (18.00 in the tests only)	any amount	Appendix A.1	not printed
+Google adjacent month	month: each Google paying month needs a Google paying month before or after	consumer; off	Appendix A.1	the rule excludes single yearly purchases of lower tiers
+order of the Google rule and the sample rule	adjacent-month rule first, then the 20-transaction rule	the other order	Appendix A.1; Section 2	the adjacent rule is part of identifying the transactions (dated line in the frozen note, before any run)
+Google start of the curve	second paying month is month 0	first paying month	note of Figure 5	stated in the note
+month outside the sample	not paying at that month	drop from numerator and denominator at that month	Section 2; note of Figure 5	the sample is made of consumer-months; cohorts are pooled by calendar time
+cohort	calendar month of the first paying month, by provider	none	p.7; note of Figure 5	"first observed purchase"
+retention at month M	pooled counts: payers in month c+M over cohort members, cohorts with c+M not after the last month	average of cohort rates	note of Figure 5	"pool all cohorts observed for at least M months"
+still paying	pays in month c+M (a skipped month then a return counts in the later month)	continuous: pays in every month from c to c+M	note of Figure 5; p.11	the note defines a rate at month M with no condition of continuity
+last month	April 2026	any	Section 2	end of the sample
+months shown	0 to 13	any	Figure 5a	about one year after first use

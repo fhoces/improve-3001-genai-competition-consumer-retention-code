@@ -1,0 +1,41 @@
+Frozen note, study 3001, "Competition in Generative AI: Evidence from Consumer Demand" (Egan, Russel, Shi and Yao; NBER Working Paper 35953, October 2026).
+
+Version read: Harvard Business School Working Paper 27-037, dated 16 October 2026 (same title, authors and abstract). The PDF of NBER Working Paper 35953, the version the census names, refused the script and also the project lead's browser, so the two versions were not compared.
+
+Route: 3 (key data private, method described in detail). Code of ours, written from the paper, from card transactions as the paper describes them to the retention curves of Figure 5a. Tested on made-up files only. Level sought: 4, mark "our code, never run on the authors' data".
+
+Main number: Figure 5a (p.37 of the PDF, "Retention Rates After First Use"); abstract: a year after first payment, between 20% and 45% of customers still pay, depending on the provider; introduction (p.7): about 45% of OpenAI payers and 30% of Anthropic payers still pay a year later; Section 3 (p.11): OpenAI 77%, 65%, 55% after one, three and six months; Anthropic and xAI around 65%, 50%, 40%. Month-12 values in the chart of the authors' school article (not in the paper, read by the scoring agent): OpenAI 45.7, xAI 34.8, Anthropic 28.4, Google 23.9.
+Match rule (if ever run on the authors' data): within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a wrong variant or "no effect", it must round to the printed digits. Both conditions hold together. For a target read off the figure, with no printed digits: the 4 percent band alone decides; no rounding test.
+These targets will never be checked here: the card data are private (Fiserv panel). No target goes in code/ or in the generator of made-up files.
+
+Inputs (private; made-up stand-ins in test/ only):
+1. Card transactions, Fiserv panel, January 2021 to April 2026 (p.8): one row per transaction with purchase date and amount, anonymized card and cardholder identifiers, merchant name, industry (MCC) and location. Our column names: txn_id, card_id, consumer_id, txn_date, amount, merchant_name, mcc, merchant_city, merchant_state. Refunds and credits are rows with a negative amount (an assumption: the paper does not say how credits appear).
+2. Merchant-name list (Appendix A.1): provider and product name strings, e.g. "OpenAI" and "ChatGPT", with manual validation of matches. The full list is not printed. It is a required input file of ours (inputs/merchant_patterns.tsv: provider, pattern, rule include or exclude). The code stops with a clear message when it is missing. A missing input of a stated step (precedents 1892, 3485).
+3. Google minimum amount (Appendix A.1): not printed. A named switch, google_min_amount, with no default: the code stops when it is not set.
+
+Steps (as the paper describes them; each open choice is a switch in code/settings.json):
+S1 Sample: consumer-months with at least 20 transactions (p.8, "individual-months with at least 20 transactions"). Count = all transaction rows of the consumer in the calendar month, on all cards, refunds included (the paper does not separate them).
+S2 Flag AI transactions by merchant name: normalize the name (upper case, every run of characters other than A-Z and 0-9 becomes one space); a transaction belongs to a provider when its normalized name contains an include pattern of that provider and no exclude pattern of that provider. A name that matches two providers is set aside in out/ambiguous_merchants.tsv and counted for none (stands for the manual validation).
+S3 Payments: a flagged transaction is a payment when 0 < amount < 50 (footnote 4 and the note of Figure 5: transactions below $50, to filter out quarterly and annual plans). Refunds (amount <= 0) are never payments. Switch refund_rule = "ignore" (default: a refund does not change a month that holds a payment) or "net" (a month pays only when the net of its flagged amounts is above zero). Default "ignore" because the paper counts purchases and says nothing on refunds.
+S4 Google (Appendix A.1): a Google payment must also have amount >= google_min_amount; a Google paying month counts only when the same consumer has a Google paying month in the month before or after (switch google_adjacent = "month", default; the other reading "consumer": all flagged months of a consumer who has two adjacent ones). The Google curve begins at the second observed month of use (note of Figure 5): month 0 for Google is the second paying month (switch google_anchor = "second_month").
+S5 Paying month: a kept consumer-month (S1) with at least one payment (S3, S4) for the provider. A month outside the sample (fewer than 20 transactions) is not a paying month (switch inactive_month = "not_paying", default; other reading "drop": such a consumer leaves the numerator and the denominator at that M). Reason: the sample is made of consumer-months, and the paper pools cohorts by calendar time.
+S6 Cohort: the consumer's first paying month for that provider (p.7, "a consumer's first observed purchase from an AI provider"), by calendar month.
+S7 Retention at month M (note of Figure 5): pool all cohorts observed for at least M months, that is cohort month c with c + M <= last month of the data (April 2026; switch last_month). Retention(M) = number of consumers of those cohorts who pay in month c + M, divided by the number of consumers in those cohorts. Pooled counts, not an average of cohort rates. "Still paying" is read as paying in month c + M: a consumer who skips a month and comes back counts as retained in the later month (switch retention_rule = "point", default; other reading "continuous": paying in every month from c to c + M). Reason: the note defines a rate at month M by pooled cohorts, with no continuity condition.
+S8 Output: retention for M = 0 to 13 by provider (OpenAI, Anthropic, Google, xAI; benchmarks if the list holds them), with the number of consumers behind each point; main line: month 12 for the four AI providers and their range.
+
+Tests that must fail (planted errors, each a change of one line in a copy of our code; each must fail before the build is finished):
+T1 a refund counted as a payment (filter amount < 50 only);
+T2 a gap of one month read as churn (continuous spell instead of point in time);
+T3 cohorts by calendar year of the first payment instead of its month;
+T4 the share taken over all consumers in the sample instead of the payers of the cohort;
+T5 the $50 filter left out; T6 the 20-transaction rule left out; T7 the Google adjacent-month rule left out; T8 the exclude patterns ignored; T9 an average of cohort rates in place of pooled counts; T10 cohorts not yet observed M months kept in the denominator.
+Tests: (a) small hand-made cases with numbers worked by hand; (b) the full pipeline on made-up card data compared with retention computed by a separate, simple loop from the made-up file's own record of who subscribed in which month (written by the generator, never read by the pipeline).
+
+Made-up data: card transactions that look like real card data (many merchants and MCCs, irregular amounts with sales tax, refunds, gaps of a month, several cards per consumer and card replacement, light months below 20 transactions, Pro and annual plans above $50, Google One lower tiers, merchant names that are false positives). Subscription hazards in the generator are round arbitrary numbers, not chosen from any printed result. AI payers are oversampled so that every month to 13 has cohorts.
+
+What I had seen of the result before this note: the printed values above (abstract, text, the scoring agent's reading of the chart). No run of any code.
+Clock (date, as printed): Tue Dec 29 16:31:17 PST 2026
+
+Added Tue Dec 29 16:33:03 PST 2026, before any run: the Google adjacent-month rule (S4) is applied to the paying months before the 20-transaction sample rule (S5), because Appendix A.1 states it as part of identifying the transactions. Forgotten in the note above.
+
+Note of 29 December 2026, repository copy only: two sentences of the paper (abstract and introduction) quoted in the line "Main number" are paraphrased here; nothing else changed. The note as written before any run is kept in the census project.

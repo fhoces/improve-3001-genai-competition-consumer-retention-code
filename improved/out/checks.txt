@@ -1,0 +1,46 @@
+Checks of study 3001 (our code, never run on the authors' data). Made-up files only: the numbers below mean nothing about AI services.
+Run: Tue Dec 29 16:39:35 PST 2026
+
+1. Hand cases and made-up panel against a separate loop on the generator's own record (test/test_all.py):
+passed  hand OpenAI M=0: ours (5, 5) 100.0 | expected (5, 5) 100.0
+passed  hand OpenAI M=1: ours (5, 2) 40.0 | expected (5, 2) 40.0
+passed  hand Google M=0: ours (2, 2) 100.0 | expected (2, 2) 100.0
+passed  hand Google M=1: ours (1, 1) 100.0 | expected (1, 1) 100.0
+passed  hand OpenAI, refund_rule=net M=0: ours (5, 5) 100.0 | expected (5, 5) 100.0
+passed  hand OpenAI, refund_rule=net M=1: ours (5, 1) 20.0 | expected (5, 1) 20.0
+passed  hand OpenAI, inactive_month=drop M=1: ours (4, 2) 50.0 | expected (4, 2) 50.0
+passed  missing google_min_amount stops: STOP: google_min_amount is not set: Appendix A.1 imposes a minimum amo
+passed  made-up OpenAI M=0: ours (385, 385) 100.0 | expected (385, 385) 100.0
+passed  made-up OpenAI M=1: ours (371, 222) 59.8383 | expected (371, 222) 59.8383
+passed  made-up OpenAI M=12: ours (255, 86) 33.7255 | expected (255, 86) 33.7255
+passed  made-up Anthropic M=0: ours (200, 200) 100.0 | expected (200, 200) 100.0
+passed  made-up Anthropic M=1: ours (193, 113) 58.5492 | expected (193, 113) 58.5492
+passed  made-up Anthropic M=12: ours (127, 31) 24.4094 | expected (127, 31) 24.4094
+passed  made-up Google M=0: ours (99, 99) 100.0 | expected (99, 99) 100.0
+passed  made-up Google M=1: ours (96, 75) 78.125 | expected (96, 75) 78.125
+passed  made-up Google M=12: ours (51, 12) 23.5294 | expected (51, 12) 23.5294
+passed  made-up xAI M=0: ours (208, 208) 100.0 | expected (208, 208) 100.0
+passed  made-up xAI M=1: ours (188, 106) 56.383 | expected (188, 106) 56.383
+passed  made-up xAI M=12: ours (28, 5) 17.8571 | expected (28, 5) 17.8571
+ALL PASSED
+
+2. Planted errors, each a one-line change in a copy of the code (without __pycache__); all must fail (test/planted.py):
+caught  T1 a refund counted as a payment: failed checks, hand cases 2, made-up panel 23
+caught  T2 a gap of one month read as churn (continuous spell): failed checks, hand cases 3, made-up panel 48
+caught  T3 cohorts by calendar year of the first payment: failed checks, hand cases 10, made-up panel 42
+caught  T4 the share over all consumers instead of the cohort's payers: failed checks, hand cases 18, made-up panel 56
+caught  T5 the $50 filter left out: failed checks, hand cases 2, made-up panel 28
+caught  T6 the 20-transaction rule left out: failed checks, hand cases 3, made-up panel 56
+caught  T7 the Google adjacent-month rule left out: failed checks, hand cases 1, made-up panel 14
+caught  T8 the exclude patterns ignored: failed checks, hand cases 11, made-up panel 42
+caught  T9 an average of cohort rates instead of pooled counts: failed checks, hand cases 6, made-up panel 51
+caught  T10 cohorts not yet observed M months kept: failed checks, hand cases 8, made-up panel 52
+EVERY PLANTED ERROR CAUGHT
+
+3. Clean copy (mktemp -d, code and test copied, made-up files generated again, chain run again): retention.csv, main.txt, flagged_merchants.tsv, ambiguous_merchants.tsv identical; made-up files identical in content (the gzip headers differ by their time stamp only). passed
+
+4. Stops: missing merchant_patterns.tsv, missing inputs folder, google_min_amount not set: each stops with a clear message. passed
+
+5. Target of the paper (Figure 5a, month 12: 20 to 45 percent across providers): not checked and never checkable here (card data private).
+
+6. Second check by a new agent (Tue Dec 29 16:49:04 PST 2026): an independent version of the retention step, written from the paper and log/frozen.txt only, gave the same counts as ours for every provider and month 0 to 13 on the made-up files. Five planted errors of the checker (T11 to T15 in test/planted.py) first passed the hand cases and were caught only by the made-up panel; a second hand case was added to test/test_all.py. Now: test_all.py ALL PASSED; planted.py with the made-up panel and with "none" (hand cases only): every one of the 15 caught.
